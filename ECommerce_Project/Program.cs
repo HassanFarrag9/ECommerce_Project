@@ -30,7 +30,7 @@ namespace ECommerce_Project
             builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
             builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
             builder.Services.AddScoped<IServiceManager, ServiceManager>();
-            builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
+            builder.Services.AddScoped<PictureUrlResolver>();
             #endregion
             builder.Services.AddOpenApi();
 
