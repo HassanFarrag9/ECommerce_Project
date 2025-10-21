@@ -19,5 +19,12 @@ namespace DomianLayer.Contracts
         void Update(TEntity entity);
         //Delete
         void Remove(TEntity entity);
+        #region WithSpecifications
+        //GetAll
+        Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> specifications);
+        //GetById
+        Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications);
+
+        #endregion
     }
 }

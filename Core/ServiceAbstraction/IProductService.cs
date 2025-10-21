@@ -1,4 +1,6 @@
 ﻿using Shared;
+using Shared.DTOs;
+using Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +12,7 @@ namespace ServiceAbstraction
     public  interface IProductService
     {
         //Get All Products
-        public Task<IEnumerable<ProductDto>> GetAllProductsAsync();
+        public Task<IEnumerable<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams);
         //Get Product By Id
         public Task<ProductDto?> GetProductByIdAsync(int id);
         //Get All Types
