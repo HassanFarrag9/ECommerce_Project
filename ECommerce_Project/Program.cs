@@ -1,5 +1,6 @@
 
 using DomianLayer.Contracts;
+using ECommerce_Project.CustomMiddleWares;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Persistance.Data;
@@ -35,20 +36,23 @@ namespace ECommerce_Project
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            
 
             var Scope = app.Services.CreateScope();
             var ObjectOfDataSeeding = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
           await  ObjectOfDataSeeding.DataSeedAsync();
 
             // Configure the HTTP request pipeline.
+            app.UseMiddleware<CustomExceptionHandlerMiddleWare>();
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
+
             app.UseStaticFiles();
 
             app.UseAuthorization();

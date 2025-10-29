@@ -30,6 +30,10 @@ namespace Service.Specifications
             {
                 Query=specifications.IncludeExpression.Aggregate(Query,(CurrentQurey,IncludeExp)=>CurrentQurey.Include(IncludeExp));
             }
+            if(specifications.IsPaginated)
+            {
+                Query=Query.Skip(specifications.Skip).Take(specifications.Take);
+            }
             return Query;
         }
     }

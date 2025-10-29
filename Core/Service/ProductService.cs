@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using DomianLayer.Contracts;
+using DomianLayer.Exceptions;
 using DomianLayer.Models;
 using Service.Specifications;
 using ServiceAbstraction;
@@ -22,11 +23,16 @@ namespace Service
             return _mapper.Map<IEnumerable<ProductBrand>, IEnumerable<BrandDto>>(Brands);
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams)
+        public async Task<PaginatedResult<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var Specification = new ProductWithTypeAndBrand( queryParams);
-            var Products = await _unitOfWork.GeteRepository<Product, int>().GetAllAsync(Specification);
-            return _mapper.Map<IEnumerable<Product>, IEnumerable<ProductDto>>(Products);
+            var Repo =  _unitOfWork.GeteRepository<Product, int>();
+            var Specification = new ProductWithTypeAndBrand(queryParams);
+            var AllProducts = await Repo.GetAllAsync(Specification);
+            var Data = _mapper.Map<IEnumerable<Product>, IEnumerable<ProductDto>>(AllProducts);
+            var ProductCount = Data.Count();
+            var CountSpec= new ProductCountSpecifications(queryParams);
+            var TotalCount= await Repo.CountAsync(CountSpec);
+            return new PaginatedResult<ProductDto>(queryParams.PageIndex, ProductCount,TotalCount, Data);
         }
 
         public async Task<IEnumerable<TypeDto>> GetAllTypesAsync()
@@ -40,6 +46,10 @@ namespace Service
         {
             var Specification = new ProductWithTypeAndBrand(id);
             var Product = await _unitOfWork.GeteRepository<Product, int>().GetByIdAsync(Specification);
+            if(Product is null)
+            {
+                throw new ProductNotFoundException(id);
+            }
             return _mapper.Map<Product,ProductDto>(Product);
 
         }

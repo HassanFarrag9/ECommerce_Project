@@ -12,8 +12,16 @@ namespace DomianLayer.Contracts
     {
         public Expression<Func<TEnity,bool>>? Criteria { get; }
         public List<Expression<Func<TEnity, object>>>IncludeExpression { get; }
-        public Expression<Func<TEnity, object>> OrderBy {  get; }
+        #region Sorting
+        public Expression<Func<TEnity, object>> OrderBy { get; }
         public Expression<Func<TEnity, object>> OrderByDescending { get; }
+        #endregion
+        #region Pagination
+        public int Take {  get; }
+        public int Skip {  get; }
+        public bool IsPaginated {  get; }
+        #endregion
+
 
     }
 }

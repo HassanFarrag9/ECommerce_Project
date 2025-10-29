@@ -37,6 +37,7 @@ namespace Service.Specifications
                     break;  
             }
             #endregion
+            ApplyPagination(queryParams.PageSize, queryParams.PageIndex);
         }
         public ProductWithTypeAndBrand(int id) : base(p => p.Id==id)
         {

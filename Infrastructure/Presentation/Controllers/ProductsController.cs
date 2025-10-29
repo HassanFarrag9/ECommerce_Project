@@ -17,12 +17,13 @@ namespace Presentation.Controllers
     {
         #region GetAllProducts
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
         {
             var products = await _serviceManager.ProductService.GetAllProductsAsync(queryParams);
             return Ok(products);
         }
         #endregion
+
         #region GetProductById
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProductById(int id) 
@@ -31,6 +32,7 @@ namespace Presentation.Controllers
             return Ok(Product);
         }
         #endregion
+
         #region GetAllTypes
         [HttpGet("Types")]
         public async Task<ActionResult<IEnumerable<TypeDto>>> GetAllTypes()
@@ -40,6 +42,7 @@ namespace Presentation.Controllers
 
         }
         #endregion
+
         #region GetAllBrands
         [HttpGet("Brands")]
         public async Task<ActionResult<IEnumerable<BrandDto>>> GetAllBrands()
