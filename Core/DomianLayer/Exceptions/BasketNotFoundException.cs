@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DomianLayer.Models
+namespace DomianLayer.Exceptions
 {
-    public class BaseEntity<TKey>
+    public  class BasketNotFoundException(string id):Exception($"basket with Id={id} is not found")
     {
-        public TKey Id { get; set; }
     }
 }

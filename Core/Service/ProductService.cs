@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using DomianLayer.Contracts;
 using DomianLayer.Exceptions;
-using DomianLayer.Models;
+using DomianLayer.Models.ProductModule;
 using Service.Specifications;
 using ServiceAbstraction;
 using Shared;

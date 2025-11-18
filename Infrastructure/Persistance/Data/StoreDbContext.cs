@@ -1,4 +1,4 @@
-﻿using DomianLayer.Models;
+﻿using DomianLayer.Models.ProductModule;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

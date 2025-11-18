@@ -1,4 +1,4 @@
-﻿using DomianLayer.Models;
+﻿using DomianLayer.Models.ProductModule;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +21,5 @@ namespace DomianLayer.Contracts
         public int Skip {  get; }
         public bool IsPaginated {  get; }
         #endregion
-
-
     }
 }

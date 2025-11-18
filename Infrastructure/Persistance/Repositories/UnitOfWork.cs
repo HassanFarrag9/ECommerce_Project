@@ -1,5 +1,5 @@
 ﻿using DomianLayer.Contracts;
-using DomianLayer.Models;
+using DomianLayer.Models.ProductModule;
 using Persistance.Data;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.Execution;
-using DomianLayer.Models;
+using DomianLayer.Models.ProductModule;
 using Microsoft.Extensions.Configuration;
 using Shared.DTOs;
 using System;

@@ -1,4 +1,4 @@
-﻿using DomianLayer.Models;
+﻿using DomianLayer.Models.ProductModule;
 using Shared;
 using Shared.DTOs;
 using System;

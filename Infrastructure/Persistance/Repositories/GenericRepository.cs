@@ -1,5 +1,5 @@
 ﻿using DomianLayer.Contracts;
-using DomianLayer.Models;
+using DomianLayer.Models.ProductModule;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 using Persistance.Data;

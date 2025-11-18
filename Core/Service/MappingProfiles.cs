@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
-using DomianLayer.Models;
+using DomianLayer.Models.BasketModule;
+using DomianLayer.Models.ProductModule;
 using Microsoft.Extensions.Options;
 using Shared.DTOs;
+using Shared.DTOs.BasketDTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +25,12 @@ namespace Service
                 .ForMember(dest=>dest.PictureUrl,options=>options.MapFrom<PictureUrlResolver>());
             CreateMap<ProductType,TypeDto>();
             CreateMap<ProductBrand, BrandDto>();
-        #endregion
+            #endregion
+            #region Basket
+            CreateMap<CustomerBasket, BasketDto>().ReverseMap();
+            CreateMap<BasketItem, BasketItemDto>().ReverseMap();
+
+            #endregion
         }
 
     }
