@@ -20,7 +20,6 @@ namespace Persistance.Data.Configurations
                 .WithMany()
                 .HasForeignKey(x => x.TypeId);
             builder.Property(x => x.Price).HasColumnType("decimal(7,2)");
-
         }
     }
 }

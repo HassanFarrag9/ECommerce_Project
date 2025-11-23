@@ -10,6 +10,7 @@ namespace ECommerce_Project.Extensions
             var Scope = app.Services.CreateScope();
             var ObjectOfDataSeeding = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
             await ObjectOfDataSeeding.DataSeedAsync();
+            await ObjectOfDataSeeding.IdentityDataSeed();
             return app;
         }
         public static WebApplication UseCustomMiddleWaresExceptions(this WebApplication app )

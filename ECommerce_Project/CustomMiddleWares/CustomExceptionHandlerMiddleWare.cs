@@ -29,19 +29,27 @@ namespace ECommerce_Project.CustomMiddleWares
         private async Task HandelExceptionAsync(HttpContext httpContext, Exception ex)
         {
             _logger.LogError(ex, "Somthing Went Wrong");
-            httpContext.Response.StatusCode=ex switch
+            var Response = new ErrorToReturn()
+            {
+                
+                ErrorMessage=ex.Message
+            };
+            Response.StatusCode=ex switch
             {
                 NotFoundException => StatusCodes.Status404NotFound,
+                UnauthorizedException=>StatusCodes.Status401Unauthorized,
+                BadRequestException badRequestException => GetRequestErrors(badRequestException, Response),
                 _ => StatusCodes.Status500InternalServerError
 
             };
-            httpContext.Response.ContentType="application/json";
-            var Response = new ErrorToReturn()
-            {
-                StatusCode=httpContext.Response.StatusCode,
-                ErrorMessage=ex.Message
-            };
+            
             await httpContext.Response.WriteAsJsonAsync(Response);
+        }
+
+        private int GetRequestErrors(BadRequestException badRequestException, ErrorToReturn response)
+        {
+            response.Errors=badRequestException.Errors;
+            return StatusCodes.Status400BadRequest;      
         }
 
         private static async Task HandleNotFoundEndPoint(HttpContext httpContext)
