@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
 using Shared;
 using Shared.DTOs;
@@ -16,6 +17,7 @@ namespace Presentation.Controllers
     public class ProductsController(IServiceManager _serviceManager):APIBaseController
     {
         #region GetAllProducts
+        [Authorize]
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
         {

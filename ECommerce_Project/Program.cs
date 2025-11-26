@@ -30,6 +30,7 @@ namespace ECommerce_Project
             #region Configure Services
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddCoreServices();
+            builder.Services.AddJWTServices(builder.Configuration);
             builder.Services.AddPresentationServices();
             
             
@@ -53,9 +54,9 @@ namespace ECommerce_Project
             app.UseHttpsRedirection();
 
             app.UseStaticFiles();
-
+            app.UseRouting();
+            app.UseAuthentication();
             app.UseAuthorization();
-
 
             app.MapControllers();
 

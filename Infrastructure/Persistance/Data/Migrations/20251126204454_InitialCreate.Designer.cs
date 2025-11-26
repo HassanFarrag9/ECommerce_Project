@@ -11,7 +11,7 @@ using Persistance.Data;
 namespace Persistance.Data.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20251015010405_InitialCreate")]
+    [Migration("20251126204454_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -19,12 +19,12 @@ namespace Persistance.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.10")
+                .HasAnnotation("ProductVersion", "9.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("DomianLayer.Models.Product", b =>
+            modelBuilder.Entity("DomianLayer.Models.ProductModule.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -62,7 +62,7 @@ namespace Persistance.Data.Migrations
                     b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("DomianLayer.Models.ProductBrand", b =>
+            modelBuilder.Entity("DomianLayer.Models.ProductModule.ProductBrand", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -79,7 +79,7 @@ namespace Persistance.Data.Migrations
                     b.ToTable("ProductBrands");
                 });
 
-            modelBuilder.Entity("DomianLayer.Models.ProductType", b =>
+            modelBuilder.Entity("DomianLayer.Models.ProductModule.ProductType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -96,15 +96,15 @@ namespace Persistance.Data.Migrations
                     b.ToTable("ProductTypes");
                 });
 
-            modelBuilder.Entity("DomianLayer.Models.Product", b =>
+            modelBuilder.Entity("DomianLayer.Models.ProductModule.Product", b =>
                 {
-                    b.HasOne("DomianLayer.Models.ProductBrand", "ProductBrand")
+                    b.HasOne("DomianLayer.Models.ProductModule.ProductBrand", "ProductBrand")
                         .WithMany()
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DomianLayer.Models.ProductType", "ProductType")
+                    b.HasOne("DomianLayer.Models.ProductModule.ProductType", "ProductType")
                         .WithMany()
                         .HasForeignKey("TypeId")
                         .OnDelete(DeleteBehavior.Cascade)

@@ -1,9 +1,13 @@
 ﻿using AutoMapper;
 using DomianLayer.Models.BasketModule;
+using DomianLayer.Models.IdentityModule;
+using DomianLayer.Models.OrderModule;
 using DomianLayer.Models.ProductModule;
 using Microsoft.Extensions.Options;
 using Shared.DTOs;
 using Shared.DTOs.BasketDTOs;
+using Shared.DTOs.IdentityDTOs;
+using Shared.DTOs.OrderDTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +34,12 @@ namespace Service
             CreateMap<CustomerBasket, BasketDto>().ReverseMap();
             CreateMap<BasketItem, BasketItemDto>().ReverseMap();
 
+            #endregion
+            #region Identity
+            CreateMap<Address,AddressDTO>().ReverseMap();
+            #endregion
+            #region Order
+            CreateMap<ShippingAddressDto,ShippingAddress>();
             #endregion
         }
 

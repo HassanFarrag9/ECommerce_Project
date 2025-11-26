@@ -1,6 +1,8 @@
-﻿using DomianLayer.Exceptions;
+﻿using AutoMapper;
+using DomianLayer.Exceptions;
 using DomianLayer.Models.IdentityModule;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -16,8 +18,10 @@ using System.Threading.Tasks;
 
 namespace Service
 {
-    public class AuthenticationService(UserManager<ApplicationUser> _userManager,IConfiguration _configuration): IAuthenticationService
+    public class AuthenticationService(UserManager<ApplicationUser> _userManager,IConfiguration _configuration,IMapper _mapper): IAuthenticationService
     {
+        
+
         public async Task<UserDTO> LoginAsync(LoginDTO loginDTO)
         {
             var User =await _userManager.FindByEmailAsync(loginDTO.Email);
@@ -68,6 +72,55 @@ namespace Service
 
             }
         }
+        public async Task<bool> CheckEmailAsync(string Email)
+        {
+            var User = await _userManager.FindByEmailAsync(Email);
+            return User is not null;
+        }
+
+        public async Task<UserDTO> GetCurrentUser(string Email)
+        {
+            var User = await _userManager.FindByEmailAsync(Email)??throw new UserNotFoundException(Email);
+            return new UserDTO()
+            {
+                Email=User.Email,
+                DisplayName= User.DisplayName,
+                Token=await CreateTokenAsync(User)
+            };
+        }
+
+        public async Task<AddressDTO> GetCurrentUserAddress(string Email)
+        {
+           var user= await _userManager.Users.Include(a=>a.Address).FirstOrDefaultAsync(e=>e.Email==Email)??throw new UserNotFoundException(Email);
+            if(user.Address is not null)
+            {
+                return _mapper.Map<Address,AddressDTO>(user.Address);
+            }
+            else
+            {
+                throw new AddressNotFoundException(user.UserName);
+            }
+        }
+
+        public async Task<AddressDTO> UpdateCurrentUserAddress(AddressDTO addressDTO, string Email)
+        {
+            var user = await _userManager.Users.Include(a => a.Address).FirstOrDefaultAsync()??throw new UserNotFoundException(Email);
+            if (user.Address is not null)
+            {
+                user.Address.FirstName = addressDTO.FirstName;
+                user.Address.lastName= addressDTO.lastName;
+                user.Address.Street = addressDTO.Street;
+                user.Address.City = addressDTO.City;
+                user.Address.Country= addressDTO.Country;
+            }
+            else
+            {
+                user.Address=  _mapper.Map<AddressDTO,Address>(addressDTO);
+            }
+            await _userManager.UpdateAsync(user);
+            return _mapper.Map<Address, AddressDTO>(user.Address);
+        }
+
         private async Task<string> CreateTokenAsync(ApplicationUser User)
         {
             var Claims = new List<Claim>()
@@ -88,13 +141,14 @@ namespace Service
             var Creds= new SigningCredentials(Key,SecurityAlgorithms.HmacSha256);
             //-----------------------------------------------------
             var Token = new JwtSecurityToken(
-                issuer: _configuration["JWTOptions.Issuer"],
-                audience: _configuration["JWTOptions.Audience"],
+                issuer: _configuration["JWTOptions:Issuer"],
+                audience: _configuration["JWTOptions:Audience"],
                 claims: Claims,
                 expires: DateTime.Now.AddHours(1),
                 signingCredentials: Creds
                 );
             return new JwtSecurityTokenHandler().WriteToken(Token);
         }
+
     }
 }
