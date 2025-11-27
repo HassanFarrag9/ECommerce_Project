@@ -12,8 +12,8 @@ using Persistance.Data;
 namespace Persistance.Data.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20251126204850_AddOrderModule")]
-    partial class AddOrderModule
+    [Migration("20251127141256_CreateOrderModule")]
+    partial class CreateOrderModule
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -96,11 +96,11 @@ namespace Persistance.Data.Migrations
                     b.Property<Guid?>("OrderId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(8,2)");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
-
-                    b.Property<decimal>("price")
-                        .HasColumnType("decimal(8,2)");
 
                     b.HasKey("Id");
 
@@ -234,12 +234,12 @@ namespace Persistance.Data.Migrations
                         .WithMany("Items")
                         .HasForeignKey("OrderId");
 
-                    b.OwnsOne("DomianLayer.Models.OrderModule.ProductItemOrderd", "product", b1 =>
+                    b.OwnsOne("DomianLayer.Models.OrderModule.ProductItemOrderd", "Product", b1 =>
                         {
                             b1.Property<int>("OrderItemId")
                                 .HasColumnType("int");
 
-                            b1.Property<string>("ProdcutUrl")
+                            b1.Property<string>("PictureUrl")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
@@ -258,7 +258,7 @@ namespace Persistance.Data.Migrations
                                 .HasForeignKey("OrderItemId");
                         });
 
-                    b.Navigation("product")
+                    b.Navigation("Product")
                         .IsRequired();
                 });
 

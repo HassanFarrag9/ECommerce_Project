@@ -3,6 +3,7 @@ using DomianLayer.Contracts;
 using DomianLayer.Exceptions;
 using DomianLayer.Models.OrderModule;
 using DomianLayer.Models.ProductModule;
+using Service.Specifications;
 using ServiceAbstraction;
 using Shared.DTOs.OrderDTOs;
 using System;
@@ -32,13 +33,13 @@ namespace Service
                     ??throw new ProductNotFoundException(item.Id);
                 var OrderItem = new OrderItem()
                 {
-                    product=new ProductItemOrderd()
+                    Product=new ProductItemOrderd()
                     {
                         ProductId=Product.Id,
                         ProductName=Product.Name,
-                        ProdcutUrl=Product.PictureUrl
+                        PictureUrl=Product.PictureUrl
                     },
-                    price=Product.Price,
+                    Price=Product.Price,
                     Quantity=item.Quantity       
                 };
                 OrderItems.Add(OrderItem);
@@ -47,7 +48,7 @@ namespace Service
             var DeliveryMethod = await _unitOfWork.GeteRepository<DeliveryMethod, int>().GetByIdAsync(orderDto.DeliveryMethodId)
                 ??throw new DeliveryMethodNotFoundException(orderDto.DeliveryMethodId);
             //Calculate SubTotal
-            var SubTotal = OrderItems.Sum(I => I.Quantity*I.price);
+            var SubTotal = OrderItems.Sum(I => I.Quantity*I.Price);
             //Create Order
             var Order = new Order(Email, OrderAddress, DeliveryMethod, OrderItems, SubTotal);
             //Add Order
@@ -58,5 +59,27 @@ namespace Service
 
 
         }
+
+        public async Task<IEnumerable<DeliveryMethodDto>> GetAllDeliveryMethods()
+        {
+            var DeliveryMethods = await _unitOfWork.GeteRepository<DeliveryMethod, int>().GetAllAsync();
+            return _mapper.Map<IEnumerable<DeliveryMethod>,IEnumerable<DeliveryMethodDto>>(DeliveryMethods);
+        }
+
+        public async Task<IEnumerable<OrderToReturnDto>> GetAllOrdersAsync(string Email)
+        {
+            var Spec = new OrderSpecifications(Email);
+            var Orders = await _unitOfWork.GeteRepository<Order, Guid>().GetAllAsync(Spec);
+            return _mapper.Map<IEnumerable<Order>, IEnumerable<OrderToReturnDto>>(Orders);
+
+        }
+
+        public async Task<OrderToReturnDto> GetOrderByIdAsync(Guid Id)
+        {
+            var Spec = new OrderSpecifications(Id);
+            var Order = await _unitOfWork.GeteRepository<Order, Guid>().GetByIdAsync(Spec);
+            return _mapper.Map<OrderToReturnDto>(Order);
+        }
+
     }
 }

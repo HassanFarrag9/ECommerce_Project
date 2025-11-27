@@ -11,7 +11,7 @@ using Persistance.Data;
 namespace Persistance.Data.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20251126204454_InitialCreate")]
+    [Migration("20251127140942_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

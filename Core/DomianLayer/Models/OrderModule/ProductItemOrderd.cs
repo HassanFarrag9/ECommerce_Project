@@ -11,7 +11,7 @@ namespace DomianLayer.Models.OrderModule
     {
         public int ProductId {  get; set; }
         public string ProductName { get; set; } = default!;
-        public string ProdcutUrl { get; set; } = default!;
+        public string PictureUrl { get; set; } = default!;
 
     }
 }

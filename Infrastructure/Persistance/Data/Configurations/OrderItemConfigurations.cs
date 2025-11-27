@@ -13,10 +13,10 @@ namespace Persistance.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<OrderItem> builder)
         {
-            builder.Property(OI => OI.price)
+            builder.Property(OI => OI.Price)
                 .HasColumnType("decimal(8,2)");
             //----------------------------------------
-            builder.OwnsOne(OI => OI.product);
+            builder.OwnsOne(OI => OI.Product);
         }
     }
 }

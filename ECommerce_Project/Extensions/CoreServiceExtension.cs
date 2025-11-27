@@ -17,6 +17,7 @@ namespace ECommerce_Project.Extensions
             Services.AddScoped<IServiceManager, ServiceManager>();
             Services.AddScoped<PictureUrlResolver>();
             Services.AddScoped<IBasketRepository, BasketRepository>();
+            Services.AddScoped<OrderItemPictureUrlResolver>();
             return Services;
         }
         public static IServiceCollection AddJWTServices(this IServiceCollection Services,IConfiguration Configuration)

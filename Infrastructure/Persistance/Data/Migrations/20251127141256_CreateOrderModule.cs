@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Persistance.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class AddOrderModule : Migration
+    public partial class CreateOrderModule : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -60,10 +60,10 @@ namespace Persistance.Data.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    product_ProductId = table.Column<int>(type: "int", nullable: false),
-                    product_ProductName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    product_ProdcutUrl = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    price = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
+                    Product_ProductId = table.Column<int>(type: "int", nullable: false),
+                    Product_ProductName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Product_PictureUrl = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Price = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
                     Quantity = table.Column<int>(type: "int", nullable: false),
                     OrderId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },
